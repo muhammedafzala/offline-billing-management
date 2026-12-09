@@ -1,0 +1,115 @@
+@import "tailwindcss";
+:root {
+  color-scheme: light;
+  background: #f8f8f8;
+  color: #000;
+  font-family: Roboto, sans-serif;
+  --cream: #f9efe5;
+  --slate: #7f8790;
+  --muted: #8f92a1;
+  --bottom: calc(65px + env(safe-area-inset-bottom, 0px));
+}
+body {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3 {
+  font-family: "IBM Plex Sans", sans-serif;
+  font-weight: 600;
+}
+.app-main {
+  width: min(100%, 760px);
+  margin: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px)
+    max(16px, env(safe-area-inset-right, 0px)) calc(var(--bottom) + 20px)
+    max(16px, env(safe-area-inset-left, 0px));
+}
+.tabbar {
+  position: fixed;
+  z-index: 20;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: white;
+  border-top: 1px solid #e9e7e4;
+  padding: 5px max(12px, env(safe-area-inset-right, 0px))
+    calc(env(safe-area-inset-bottom, 0px) + 5px)
+    max(12px, env(safe-area-inset-left, 0px));
+}
+.tabbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 53px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #535960;
+  border-radius: 14px;
+}
+.tabbar a[aria-current] {
+  background: var(--cream);
+  color: black;
+}
+@layer components {
+  .panel {
+    @apply min-w-0 rounded-2xl bg-white p-4 sm:p-5;
+  }
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50;
+  }
+  .primary {
+    @apply bg-black text-white;
+  }
+  .secondary {
+    @apply bg-[#f4f3f1] text-black;
+  }
+  .field {
+    @apply grid min-w-0 content-start gap-1 text-sm font-medium text-[#454a50];
+  }
+  .field :is(input, select, textarea) {
+    @apply min-h-11 w-full min-w-0 rounded-xl border border-[#e8e7e4] bg-[#fafafa] px-3 text-base text-black focus:border-black focus:outline-1;
+  }
+  .field textarea {
+    @apply py-2;
+  }
+  .section-title {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  .muted {
+    @apply text-sm text-[#535960];
+  }
+  .notice-ok {
+    @apply rounded-xl bg-green-50 p-3 text-sm text-green-800;
+  }
+  .notice-error {
+    @apply rounded-xl bg-red-50 p-3 text-sm text-red-800;
+  }
+  .bill-actions {
+    position: sticky;
+    bottom: var(--bottom);
+    z-index: 10;
+    background: #f9efe5;
+    border-radius: 16px;
+    padding: 10px;
+  }
+  .pdf-full {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    overflow: auto;
+    background: #f8f8f8;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 12px
+      calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+h2, h3 { font-weight: 500; }
+html { scroll-padding-bottom: calc(var(--bottom) + 16px); }
+.keyboard-visible .tabbar { visibility: hidden; }
+.keyboard-visible .bill-actions { position: static; }
