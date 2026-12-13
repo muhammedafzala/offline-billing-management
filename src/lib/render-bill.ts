@@ -18,9 +18,7 @@ import { calculateTotals } from "./invoice-totals";
 
 import { words } from "./amount-words";
 async function loadFont(subset: string) {
-  const res = await fetch(
-    (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/fonts/inconsolata-" + subset + "-700-normal.woff",
-  );
+  const res = await fetch("/fonts/inconsolata-" + subset + "-700-normal.woff");
   if (!res.ok) throw Error("Could not load the local invoice font.");
   return new Uint8Array(await res.arrayBuffer());
 }

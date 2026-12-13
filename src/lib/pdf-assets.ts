@@ -22,8 +22,7 @@ export async function loadBillRenderer() {
 export async function loadPdfReader() {
   try {
     const pdf = await import("pdfjs-dist/legacy/build/pdf.mjs");
-    pdf.GlobalWorkerOptions.workerSrc =
-      (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/pdf-workers/" + pdf.version + ".mjs";
+    pdf.GlobalWorkerOptions.workerSrc = "/pdf-workers/" + pdf.version + ".mjs";
     return pdf;
   } catch (error) {
     throw new PdfAssetError(error);
