@@ -6,6 +6,8 @@ The project covers B2B and B2C billing, import of past bills, customer and produ
 
 ## Try the app
 
+[Open the live portfolio demo](https://muhammedafzala.github.io/offline-billing-management/). Use fictional data in the public demo.
+
 Use Node.js 22 or later.
 
 ```sh
